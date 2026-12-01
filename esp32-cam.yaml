@@ -84,27 +84,21 @@ esp32_camera:
   #   enabled: true
   #   brightness: 2
 
-# 闪光灯
+# 闪光灯与板载状态灯
 output:
   - platform: gpio
     pin: GPIO4
     id: esp32_cam_flash
+  - platform: gpio
+    pin: GPIO33
+    id: status_led
 
-# 闪光灯开关
 light:
   - platform: binary
     name: "摄像头闪光灯"
     output: esp32_cam_flash
     id: cam_flashlight
     restore_mode: RESTORE_DEFAULT_OFF
-
-# 状态 LED (板载)
-output:
-  - platform: gpio
-    pin: GPIO33
-    id: status_led
-
-light:
   - platform: binary
     name: "状态指示灯"
     output: status_led
