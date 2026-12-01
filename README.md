@@ -4,7 +4,7 @@
 
 [版本下载](https://github.com/Jane84894/esp32-cam-node/releases) · [自动构建](https://github.com/Jane84894/esp32-cam-node/actions)
 
-从 Releases 下载配置包，用示例创建自己的 `secrets.yaml`，根据下文检查设备引脚与 Home Assistant 实体。执行 `esphome compile esp32-cam.yaml` 生成当前设备的固件。GitHub Actions 用占位配置验证编译，推送 `v*` 版本标签后发布 YAML 配置包。
+从 Releases 下载配置包，用示例创建自己的 `secrets.yaml`，用 `openssl rand -base64 32` 生成 API 加密密钥，根据下文检查设备引脚与 Home Assistant 实体。执行 `esphome compile esp32-cam.yaml` 生成当前设备的固件。GitHub Actions 用占位配置验证编译，推送 `v*` 版本标签后发布 YAML 配置包。
 
 Releases provide the ESPHome YAML and a secrets template. Set your own values and compile locally.
 

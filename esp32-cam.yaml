@@ -139,18 +139,3 @@ text_sensor:
 web_server:
   port: 80
   version: 2
-
-# 开关 (用于自动化)
-switch:
-  # 摄像头电源
-  - platform: template
-    name: "摄像头开关"
-    id: camera_power
-    optimistic: true
-    restore_mode: ALWAYS_ON
-    turn_on_action:
-      - lambda: |-
-          id(cam).start();
-    turn_off_action:
-      - lambda: |-
-          id(cam).stop();
